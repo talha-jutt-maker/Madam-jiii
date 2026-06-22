@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madam Ji's Grand Surprise Hub ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="decorations">
+        <div class="confetti">✨</div>
+        <div class="confetti">🌸</div>
+        <div class="confetti">🎈</div>
+        <div class="confetti">💖</div>
+    </div>
+
+    <div id="lock-screen" class="gate-container">
+        <div class="lock-icon">🎁</div>
+        <h1>Madam Ji's Secret Lounge</h1>
+        <p>Yeh aam website nahi hai. Enter password to unlock the magic world!</p>
+        <input type="password" id="pass-input" placeholder="Khufia Key...">
+        <br>
+        <button class="btn-primary" onclick="unlockDashboard()">Enter Kingdom ✨</button>
+        <p id="error-txt" class="error-msg"></p>
+    </div>
+
+    <div id="dashboard-screen" class="dashboard-container hidden">
+        <header>
+            <h1 class="sparkle-text">🌸 Welcome, Madam Ji! 🌸</h1>
+            <p class="tagline">Aapke liye niche diye gaye saare gifts taiyar hain. Aik aik karke sab open karein!</p>
+        </header>
+
+        <div class="gift-grid">
+            <div class="gift-card" onclick="openModal('flower-modal')">
+                <div class="card-icon">🌹</div>
+                <h3>Flower Garden</h3>
+                <p>Click for fresh blossoms</p>
+            </div>
+            <div class="gift-card" onclick="openModal('letter-modal')">
+                <div class="card-icon">💌</div>
+                <h3>Secret Letter</h3>
+                <p>Dil ki baatein</p>
+            </div>
+            <div class="gift-card" onclick="openModal('wishes-modal')">
+                <div class="card-icon">🎉</div>
+                <h3>Mega Wishes</h3>
+                <p>Special duaen aur baatein</p>
+            </div>
+            <div class="gift-card" onclick="openModal('magic-modal')">
+                <div class="card-icon">✨</div>
+                <h3>Magic Surprise</h3>
+                <p>Something fun!</p>
+            </div>
+        </div>
+        <p class="footer-tag">Specially Designed For The Best Friend Ever 💝</p>
+    </div>
+
+    <div id="flower-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('flower-modal')">&times;</span>
+            <div class="huge-emoji">💐🌹🌻🌷</div>
+            <h2>Virtual Bouquet For Madam Ji!</h2>
+            <p>Yeh taaza phool aapki muskurahat ke liye! Hamesha aise hi gulab ki tarah khilti rahein aur mehakti
+                rahein. 🌸</p>
+        </div>
+    </div>
+
+    <div id="letter-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('letter-modal')">&times;</span>
+            <div class="huge-emoji">📝❤️</div>
+            <h2>A Little Note...</h2>
+            <p>Madam Ji, dosti toh bohot log karte hain, par aap jaisa genuine aur support karne wala dost milna aik
+                blessing hai. Thanks for always being an amazing person! Stay blessed always. ✨</p>
+        </div>
+    </div>
+
+    <div id="wishes-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wishes-modal')">&times;</span>
+            <div class="huge-emoji">🌟🎂🎈</div>
+            <h2>The Mega Wishes Box</h2>
+            <ul class="wishes-list">
+                <li>⭐ Allah aapko dunya ki har khushi de.</li>
+                <li>⭐ Aapki har pareshani hamesha k liye door ho jaye.</li>
+                <li>⭐ Aap jo bhi banna chahti hain, usme kamyabi mile!</li>
+                <li>⭐ Hamari dosti hamesha aisi hi mazboot rahe! 🙌</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="magic-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('magic-modal')">&times;</span>
+            <div class="huge-emoji">⭐🔮⭐</div>
+            <h2>Magic Reminder!</h2>
+            <p class="magic-text">Never forget that you are awesome, talented, and absolutely irreplaceable! Now go and
+                conquer the world, Madam Ji! 🚀🔥</p>
+        </div>
+    </div>
+
+    <script>
+        function unlockDashboard() {
+            const code = document.getElementById('pass-input').value;
+            const correctCode = "Zaiha"; // Apni marzi ka password yahan set karein
+
+            if (code === correctCode) {
+                document.getElementById('lock-screen').classList.add('hide-out');
+                setTimeout(() => {
+                    document.getElementById('lock-screen').classList.add('hidden');
+                    document.getElementById('dashboard-screen').classList.remove('hidden');
+                }, 500);
+            } else {
+                const err = document.getElementById('error-txt');
+                err.innerText = "Galat Password! Madam Ji se sahi wala poochein 😜";
+                err.style.animation = "shake 0.3s ease";
+                setTimeout(() => err.style.animation = "", 300);
+            }
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.style.display = "flex";
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

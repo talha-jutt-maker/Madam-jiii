@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #ffe5ec 0%, #ffb3c6 50%, #fae0e4 100%);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Animations for environment */
+.decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    font-size: 25px;
+    animation: floatAround 6s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+.confetti:nth-child(1) {
+    left: 10%;
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.confetti:nth-child(2) {
+    right: 15%;
+    top: 10%;
+    animation-delay: 1.5s;
+}
+
+.confetti:nth-child(3) {
+    left: 80%;
+    bottom: 15%;
+    animation-delay: 3s;
+}
+
+.confetti:nth-child(4) {
+    right: 75%;
+    bottom: 25%;
+    animation-delay: 4.5s;
+}
+
+@keyframes floatAround {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) scale(1.2) rotate(15deg);
+    }
+}
+
+/* Auth Screen */
+.gate-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
+    max-width: 400px;
+    width: 90%;
+    transition: all 0.5s ease;
+}
+
+.hide-out {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.lock-icon {
+    font-size: 70px;
+    animation: pulse 1.5s infinite alternate;
+}
+
+h1 {
+    color: #ff477e;
+    font-family: 'Comfortaa', cursive;
+    margin-bottom: 10px;
+}
+
+input[type="password"] {
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0 10px 0;
+    border: 2px solid #ffccd5;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="password"]:focus {
+    border-color: #ff477e;
+    box-shadow: 0 0 10px rgba(255, 71, 126, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff477e, #ff70a6);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 71, 126, 0.6);
+}
+
+/* Dashboard Hub */
+.dashboard-container {
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    animation: fadeIn 0.8s ease forwards;
+    padding: 20px;
+}
+
+.sparkle-text {
+    font-size: 36px;
+    background: linear-gradient(45deg, #ff0055, #ff5085, #ff00a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+.tagline {
+    color: #6c757d;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* Grid System */
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.gift-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 24px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 179, 198, 0.2);
+}
+
+.gift-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(255, 71, 126, 0.25);
+    background: #fff0f3;
+}
+
+.card-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.gift-card h3 {
+    margin: 10px 0 5px 0;
+    color: #ff477e;
+    font-size: 18px;
+}
+
+.gift-card p {
+    margin: 0;
+    color: #8d99ae;
+    font-size: 13px;
+}
+
+/* Pop-up Modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 500px;
+    width: 85%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: #aaa;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: #ff477e;
+}
+
+.huge-emoji {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.wishes-list {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+}
+
+.wishes-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    color: #4a4e69;
+    font-size: 15px;
+}
+
+/* Utility Classes & Keyframes */
+.hidden {
+    display: none !important;
+}
+
+.error-msg {
+    color: #e63946;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-6px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(6px);
+    }
+}
+
+.footer-tag {
+    font-size: 12px;
+    color: #a3b18a;
+    font-style: italic;
+}
